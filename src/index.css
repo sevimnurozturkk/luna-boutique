@@ -1,0 +1,230 @@
+/* ===================== Genel Ayarlar ===================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background-color: #fffaf0;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* ===================== Navbar ===================== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #f5f5dc;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar .logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #556b2f;
+}
+
+.navbar nav ul {
+  display: flex;
+  gap: 2rem;
+}
+
+.navbar nav ul li a {
+  text-decoration: none;
+  color: #556b2f;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.navbar nav ul li a:hover {
+  color: #8b4513;
+}
+
+/* ===================== Slider ===================== */
+.slider {
+  position: relative;
+  width: 100%;
+  height: 60vh;
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 60vh;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+.controls {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(-50%);
+  padding: 0 1rem;
+}
+
+.controls span {
+  font-size: 2rem;
+  color: #fffaf0;
+  cursor: pointer;
+  user-select: none;
+  text-shadow: 0 0 5px rgba(0,0,0,0.5);
+  transition: transform 0.2s ease;
+}
+
+.controls span:hover {
+  transform: scale(1.2);
+}
+
+/* ===================== Koleksiyon ===================== */
+.collection {
+  text-align: center;
+  padding: 2rem;
+}
+
+.collection h2 {
+  font-size: 2rem;
+  color: #556b2f;
+  margin-bottom: 1.5rem;
+}
+
+.products {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.product {
+  background-color: #fffaf0;
+  border-radius: 15px;
+  padding: 1rem;
+  width: 250px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.product img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 0.8rem;
+}
+
+.product p {
+  font-size: 1.1rem;
+  color: #8b4513;
+  font-weight: 500;
+}
+
+/* ===================== Footer ===================== */
+footer {
+  text-align: center;
+  padding: 1.5rem;
+  background-color: #f5f5dc;
+  color: #556b2f;
+  margin-top: 2rem;
+  font-size: 0.9rem;
+}
+
+/* ===================== Mobil Uyumluluk ===================== */
+@media (max-width: 768px) {
+  .navbar nav ul {
+    flex-direction: column;
+    gap: 1rem;
+    background-color: #f5f5dc;
+    position: absolute;
+    top: 70px;
+    right: 0;
+    width: 200px;
+    display: none;
+    padding: 1rem;
+    border-radius: 0 0 0 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  }
+
+  .navbar nav ul.show {
+    display: flex;
+  }
+
+  .products {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .slider {
+    height: 40vh;
+  }
+}
+/* Hamburger ikon */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.hamburger .bar {
+  width: 25px;
+  height: 3px;
+  background-color: #556b2f;
+  transition: 0.3s;
+}
+
+.hamburger .bar.open:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger .bar.open:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger .bar.open:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* Mobil uyumluluk */
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .navbar nav ul {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    width: 200px;
+    flex-direction: column;
+    gap: 1rem;
+    background-color: #f5f5dc;
+    border-radius: 0 0 0 10px;
+    padding: 1rem;
+    display: none;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  }
+
+  .navbar nav ul.show {
+    display: flex;
+  }
+}
